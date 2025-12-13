@@ -447,4 +447,85 @@
         let colorText = color === 'Green' ? '#4CAF50' : (color === 'Red' ? '#F44336' : '#9C27B0');
 
         let row = `
-         
+                     <tr>
+                <td>${isInit ? period - (Math.floor(Math.random()*100)) : period - 1}</td>
+                <td style="font-size:18px; font-weight:bold; color:${colorText}">${num}</td>
+                <td>${bs}</td>
+                <td>${colorDot}</td>
+            </tr>
+        `;
+        
+        let list = document.getElementById('history-list');
+        list.insertAdjacentHTML('afterbegin', row);
+        
+        // Keep only 10 rows
+        if(list.children.length > 10) list.lastElementChild.remove();
+    }
+
+    // --- WALLET & BETTING ---
+    function deposit() {
+        balance += 500;
+        updateBal();
+        showToast("Deposit +500 Success");
+    }
+
+    function updateBal() {
+        document.getElementById('user-balance').innerText = balance.toFixed(2);
+        document.getElementById('modal-bal').innerText = balance.toFixed(2);
+    }
+
+    function openModal(sel, color) {
+        currentSelection = sel;
+        document.getElementById('sel-target').innerText = sel;
+        document.getElementById('sel-target').style.color = color;
+        document.getElementById('bet-modal').style.display = 'flex';
+        qty = 1; mult = 1;
+        updateTotal();
+    }
+
+    function closeModal() {
+        document.getElementById('bet-modal').style.display = 'none';
+    }
+
+    // Close on click outside
+    document.getElementById('bet-modal').addEventListener('click', (e) => {
+        if(e.target === document.getElementById('bet-modal')) closeModal();
+    });
+
+    function changeQty(d) {
+        if(qty + d > 0) qty += d;
+        updateTotal();
+    }
+    
+    function setMult(m) {
+        mult = m;
+        updateTotal();
+    }
+
+    function updateTotal() {
+        document.getElementById('qty-disp').innerText = qty * mult;
+        document.getElementById('total-price').innerText = qty * mult;
+    }
+
+    function confirmBet() {
+        let amt = qty * mult;
+        if(balance >= amt) {
+            balance -= amt;
+            updateBal();
+            closeModal();
+            showToast("Bet Placed Successfully");
+        } else {
+            showToast("Insufficient Balance");
+        }
+    }
+
+    function showToast(msg) {
+        let t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+</script>
+
+</body>
+</html>
