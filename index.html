@@ -1,271 +1,145 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Demo Colour Trading — Mobile (Demo Only)</title>
-  <style>
-    /* Mobile-first clean theme */
-    :root{
-      --bg:#0b1220;
-      --panel:#0f1724;
-      --muted:#9aa4b2;
-      --accent:#7c3aed;
-      --card:#0f2533;
-      --glass: rgba(255,255,255,0.03);
-      --success: #2bd16f;
-      --danger: #ff4d4f;
-      --glass-2: rgba(255,255,255,0.02);
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#e6eef6;background:linear-gradient(180deg,var(--bg) 0%, #071024 100%);}
-    .container{max-width:900px;margin:0 auto;padding:18px 16px 30px}
-    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-    h1{font-size:20px;margin:0;line-height:1.05}
-    p.lead{margin:4px 0 0;font-size:13px;color:var(--muted)}
-
-    /* card */
-    .card{background:linear-gradient(180deg,var(--panel), #071022);border-radius:14px;padding:14px;box-shadow:0 8px 24px rgba(2,6,23,0.6);margin-bottom:12px}
-    .row{display:flex;gap:10px;align-items:center}
-    .col{flex:1}
-
-    /* status */
-    .status{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-    .balance-area{font-size:13px;color:var(--muted)}
-    .balance-num{font-weight:800;font-size:22px;margin-top:4px}
-    .round-num{font-weight:700;font-size:13px;color:var(--muted)}
-
-    /* timer + stake */
-    .timer-wrap{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-    .timer-box{background:var(--glass);padding:14px;border-radius:12px;text-align:center;min-width:90px}
-    .timer-num{font-size:32px;font-weight:800}
-    .timer-label{font-size:12px;color:var(--muted);margin-top:4px}
-    .stake-input{flex:1}
-    .stake-input input{width:100%;padding:12px;border-radius:10px;border:0;background:var(--glass-2);color:inherit;font-weight:600}
-
-    /* big buttons */
-    .choices{display:flex;gap:12px;margin-bottom:12px}
-    .btn{
-      flex:1;padding:14px;border-radius:12px;border:0;font-weight:800;font-size:16px;
-      box-shadow:0 6px 18px rgba(2,6,23,0.6);cursor:pointer;transition:transform .12s ease, box-shadow .12s;
-    }
-    .btn:active{transform:translateY(2px)}
-    .btn.red{background:linear-gradient(180deg,#ff7b7b,#ff3b3b);color:#111}
-    .btn.green{background:linear-gradient(180deg,#9ef4b6,#2bd16f);color:#072510}
-
-    .controls{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-    .start-btn{padding:10px 12px;border-radius:10px;border:0;background:#111827;color:white;font-weight:700;cursor:pointer}
-    .muted{color:var(--muted);font-size:13px}
-
-    /* result */
-    .result{margin-top:6px;padding:12px;border-radius:10px;background:var(--glass);font-weight:700}
-    .result .win{color:var(--success)}
-    .result .lose{color:var(--danger)}
-
-    /* history */
-    .history{max-height:260px;overflow:auto;margin-top:10px}
-    .hist-item{display:flex;justify-content:space-between;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));margin-bottom:8px}
-    .hist-left{font-weight:700}
-    .hist-right{font-weight:700;text-align:right}
-
-    footer.small{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
-
-    /* larger screen tweaks */
-    @media(min-width:880px){
-      .container{padding:28px}
-      .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
-      .card{padding:18px}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Color Trading</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .btn { padding: 10px 20px; margin: 5px; cursor: pointer; color: white; border: none; border-radius: 5px; }
+        .btn-green { background: green; }
+        .btn-red { background: red; }
+        .btn-violet { background: purple; }
+        .hidden { display: none; }
+        input { padding: 10px; width: 80%; margin: 5px 0; }
+        .timer { font-size: 24px; font-weight: bold; color: #333; margin: 10px 0; }
+        table { width: 100%; margin-top: 10px; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Demo Colour Trading</h1>
-        <p class="lead">Demo / educational — no real money. Mobile-friendly.</p>
-      </div>
-    </header>
 
-    <div class="card">
-      <div class="status">
+<div class="container">
+    <h2>Color Trader (Demo)</h2>
+
+    <div id="auth-section">
+        <input type="text" id="phone" placeholder="Phone Number">
+        <input type="password" id="password" placeholder="Password">
+        <br>
+        <button onclick="auth('login')" class="btn btn-green">Login</button>
+        <button onclick="auth('register')" class="btn btn-red">Register</button>
+    </div>
+
+    <div id="game-section" class="hidden">
+        <h3>Balance: ₹<span id="balance">0</span></h3>
+        <button onclick="wallet('deposit')" class="btn btn-green">Deposit ₹100</button>
+        <button onclick="wallet('withdraw')" class="btn btn-red">Withdraw ₹100</button>
+        
+        <div class="timer">Time Left: <span id="time-left">--</span>s</div>
+        <p>Period ID: <span id="period-id">Loading...</span></p>
+
         <div>
-          <div class="balance-area">Balance (demo points)</div>
-          <div id="balance" class="balance-num">1000</div>
-        </div>
-        <div style="text-align:right">
-          <div class="round-num">Round <span id="roundNumber">0</span></div>
-        </div>
-      </div>
-
-      <div class="timer-wrap">
-        <div class="timer-box">
-          <div id="timer" class="timer-num">--</div>
-          <div class="timer-label">Time left</div>
+            <button onclick="placeBet('Green')" class="btn btn-green">Join Green</button>
+            <button onclick="placeBet('Violet')" class="btn btn-violet">Join Violet</button>
+            <button onclick="placeBet('Red')" class="btn btn-red">Join Red</button>
         </div>
 
-        <div class="stake-input">
-          <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Stake (points)</div>
-          <input id="stake" type="number" min="10" step="10" value="100" inputmode="numeric" />
-        </div>
-      </div>
-
-      <div class="choices">
-        <button id="btnRed" class="btn red">RED</button>
-        <button id="btnGreen" class="btn green">GREEN</button>
-      </div>
-
-      <div class="controls">
-        <button id="startBtn" class="start-btn">Start Round</button>
-        <div class="muted">Auto-start when previous round ends</div>
-      </div>
-
-      <div id="resultBox" class="result" style="display:none">
-        <div id="resultText">Result will appear here</div>
-      </div>
+        <h4>Game History (Trend)</h4>
+        <table id="history-table">
+            <thead><tr><th>Period</th><th>Winner</th><th>Num</th></tr></thead>
+            <tbody></tbody>
+        </table>
     </div>
+</div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <div style="font-weight:800">History</div>
-        <div class="muted">Latest first</div>
-      </div>
+<script>
+    let currentUser = null;
 
-      <div id="history" class="history"></div>
-
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button id="resetBtn" class="start-btn" style="flex:1;background:#1f2937">Reset</button>
-        <button id="fillBtn" class="start-btn" style="flex:1;background:#0b1220;border:1px solid var(--glass)">+1000 pts</button>
-      </div>
-    </div>
-
-    <footer class="small">Tip: This is client-side demo. Do not use for real-money activities.</footer>
-  </div>
-
-  <script>
-    /* Mobile-friendly game logic (clean) */
-    const balanceEl = document.getElementById('balance');
-    const timerEl = document.getElementById('timer');
-    const stakeInput = document.getElementById('stake');
-    const btnRed = document.getElementById('btnRed');
-    const btnGreen = document.getElementById('btnGreen');
-    const startBtn = document.getElementById('startBtn');
-    const resultBox = document.getElementById('resultBox');
-    const resultText = document.getElementById('resultText');
-    const historyEl = document.getElementById('history');
-    const resetBtn = document.getElementById('resetBtn');
-    const fillBtn = document.getElementById('fillBtn');
-    const roundNumberEl = document.getElementById('roundNumber');
-
-    const STORAGE_KEY = 'demo_colour_trading_v2';
-    const defaultState = { balance: 1000, history: [], round: 0 };
-    let state = loadState();
-
-    let timer = null;
-    let timeLeft = 0;
-    let userChoice = null;
-    let running = false;
-
-    // initial render
-    renderState();
-
-    // events
-    btnRed.addEventListener('click', ()=>choose('red'));
-    btnGreen.addEventListener('click', ()=>choose('green'));
-    startBtn.addEventListener('click', startRound);
-    resetBtn.addEventListener('click', resetGame);
-    fillBtn.addEventListener('click', ()=>{ state.balance += 1000; saveState(); renderState(); });
-
-    function choose(col){
-      if(!running){ alert('Start a round first'); return; }
-      userChoice = col;
-      highlightChoice();
-    }
-
-    function highlightChoice(){
-      btnRed.style.boxShadow = userChoice === 'red' ? '0 8px 30px rgba(255,80,80,0.18)' : '';
-      btnGreen.style.boxShadow = userChoice === 'green' ? '0 8px 30px rgba(50,220,120,0.18)' : '';
-    }
-
-    function startRound(){
-      if(running){ alert('Round already running'); return; }
-      const stake = Math.max(0, parseInt(stakeInput.value)||0);
-      if(stake <= 0){ alert('Stake must be > 0'); return; }
-      if(stake > state.balance){ alert('Not enough balance'); return; }
-
-      running = true;
-      userChoice = null; highlightChoice();
-      resultBox.style.display = 'none';
-
-      timeLeft = 10; // default 10s mobile-friendly
-      timerEl.textContent = timeLeft;
-      incrementRound();
-
-      timer = setInterval(()=>{
-        timeLeft -= 1;
-        timerEl.textContent = timeLeft;
-        if(timeLeft <= 0){
-          clearInterval(timer);
-          timer = null;
-          resolveRound();
+    // Login/Register Logic
+    async function auth(type) {
+        const phone = document.getElementById('phone').value;
+        const password = document.getElementById('password').value;
+        const res = await fetch(`/${type}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ phone, password })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            if(type === 'login') {
+                currentUser = data.user;
+                document.getElementById('auth-section').classList.add('hidden');
+                document.getElementById('game-section').classList.remove('hidden');
+                document.getElementById('balance').innerText = currentUser.balance;
+                startSync(); // Start getting live updates
+            } else {
+                alert('Register Success! Now Login.');
+            }
+        } else {
+            alert(data.msg);
         }
-      },1000);
     }
 
-    function resolveRound(){
-      // use crypto RNG when possible
-      const rand = (window.crypto && window.crypto.getRandomValues) ? (crypto.getRandomValues(new Uint32Array(1))[0] / 0xffffffff) : Math.random();
-      const result = rand < 0.5 ? 'red' : 'green';
-      const stake = Math.max(0, parseInt(stakeInput.value)||0);
+    // Live Game Sync (Timer & Results)
+    function startSync() {
+        setInterval(async () => {
+            const res = await fetch('/status');
+            const data = await res.json();
+            
+            document.getElementById('time-left').innerText = data.timeLeft;
+            document.getElementById('period-id').innerText = data.currentPeriod;
 
-      let won = false, profit = 0;
-      const payoutMultiplier = 1.9; // fixed for simplicity
-      if(userChoice && userChoice === result){
-        won = true;
-        profit = Math.floor(stake * (payoutMultiplier - 1));
-        state.balance += profit;
-      } else {
-        state.balance -= stake;
-      }
+            // Update Table
+            const tbody = document.querySelector('#history-table tbody');
+            tbody.innerHTML = '';
+            data.history.forEach(row => {
+                const tr = `<tr><td>${row.period}</td><td style="color:${row.winner}">${row.winner}</td><td>${row.number}</td></tr>`;
+                tbody.innerHTML += tr;
+            });
 
-      const entry = { time: new Date().toISOString(), round: state.round, stake, choice: userChoice || 'none', result, won, profit };
-      state.history.unshift(entry);
-      state.history = state.history.slice(0,200);
+            // Agar timer 30 wapas ho gaya, toh balance refresh karo (shayad jeet gaye hon)
+            if(data.timeLeft === 30) refreshBalance();
 
-      saveState(); renderState();
-
-      resultBox.style.display = 'block';
-      resultText.innerHTML = `Result: <strong>${result.toUpperCase()}</strong> — <span class="${won ? 'win' : 'lose'}">${won ? '+'+profit : '-'+stake}</span>`;
-
-      running = false;
-      userChoice = null; highlightChoice();
+        }, 1000);
     }
 
-    function renderState(){
-      balanceEl.textContent = state.balance;
-      roundNumberEl.textContent = state.round;
-      historyEl.innerHTML = '';
-      for(const h of state.history){
-        const d = new Date(h.time);
-        const div = document.createElement('div');
-        div.className = 'hist-item';
-        div.innerHTML = `
-          <div class="hist-left">
-            Round ${h.round}<div style="font-weight:600;color:var(--muted);font-size:12px">${d.toLocaleString()}</div>
-          </div>
-          <div class="hist-right">
-            <div style="font-size:14px">${h.result.toUpperCase()}</div>
-            <div style="font-size:12px;color:var(--muted)">${h.won ? '+'+h.profit : '-'+h.stake}</div>
-          </div>
-        `;
-        historyEl.appendChild(div);
-      }
+    // Place Bet
+    async function placeBet(color) {
+        if(!currentUser) return;
+        const amount = prompt(`Bet on ${color}. Enter Amount:`, "10");
+        if(!amount) return;
+
+        const res = await fetch('/bet', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ phone: currentUser.phone, selection: color, amount: parseInt(amount) })
+        });
+        const data = await res.json();
+        if(data.success) {
+            document.getElementById('balance').innerText = data.newBalance;
+            alert('Bet Placed!');
+        } else {
+            alert(data.msg);
+        }
     }
 
-    function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
-    function loadState(){ try{ const s = JSON.parse(localStorage.getItem(STORAGE_KEY)); return Object.assign({}, defaultState, s||{}); }catch(e){ return Object.assign({}, defaultState); } }
-    function resetGame(){ if(confirm('Reset demo data?')){ state = Object.assign({}, defaultState); saveState(); renderState(); } }
-    function incrementRound(){ state.round = (state.round || 0) + 1; saveState(); }
-  </script>
+    // Wallet (Dummy)
+    async function wallet(type) {
+        const res = await fetch('/wallet', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ phone: currentUser.phone, type, amount: 100 })
+        });
+        const data = await res.json();
+        if(data.success) document.getElementById('balance').innerText = data.newBalance;
+    }
+
+    async function refreshBalance() {
+        // Real app mein '/me' api hoti hai balance check karne ko
+        // Yahan hum simplified rakh rahe hain
+    }
+</script>
 </body>
 </html>
